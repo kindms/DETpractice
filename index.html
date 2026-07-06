@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:,">
+<title>DET 每日特訓 · 10 分鐘</title>
+<style>
+:root{
+  --bg:#f4f5fb; --card:#ffffff; --ink:#1e2235; --sub:#6b7089; --line:#e6e8f2;
+  --brand:#4f46e5; --ok:#16a34a; --okbg:#ecfdf3; --bad:#dc2626; --badbg:#fef2f2;
+  --sum:#0ea5e9; --gra:#f59e0b; --pho:#10b981; --pro:#ec4899;
+  --r:16px; --shadow:0 6px 20px rgba(30,34,53,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI","Microsoft JhengHei","PingFang TC",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+#app{max-width:560px;margin:0 auto;padding:16px 16px 56px}
+h1{font-size:22px;margin:6px 0 2px}
+h2{font-size:18px;margin:0 0 8px}
+.sub{color:var(--sub);font-size:14px;line-height:1.6}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin:14px 0}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px 18px;font-size:17px;font-weight:700;cursor:pointer;background:var(--brand);color:#fff;margin:10px 0;transition:transform .06s}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:#eef0fa;color:var(--brand)}
+.btn.small{width:auto;display:inline-block;padding:10px 16px;font-size:15px;margin:6px 6px 0 0}
+.btn:disabled{opacity:.45;cursor:default}
+.opt{display:block;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:13px 15px;font-size:16px;line-height:1.55;margin:9px 0;cursor:pointer;color:var(--ink)}
+.opt.correct{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
+.pill{background:#fff;border-radius:99px;padding:7px 14px;font-weight:800;font-size:15px;box-shadow:var(--shadow)}
+.pill.warn{color:var(--bad)}
+.tag{display:inline-block;border-radius:99px;color:#fff;font-size:13px;font-weight:700;padding:4px 12px;margin-bottom:8px}
+.tag.summary{background:var(--sum)}.tag.grammar{background:var(--gra)}.tag.photo{background:var(--pho)}.tag.pron{background:var(--pro)}
+.dialog{background:#f8f9ff;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:15.5px;line-height:1.75;white-space:pre-line;margin:10px 0}
+.explain{border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.7;margin-top:10px}
+.explain.ok{background:var(--okbg);color:#14532d}
+.explain.bad{background:var(--badbg);color:#7f1d1d}
+.explain.info{background:#eef6ff;color:#1e3a5f}
+textarea,input[type=text]{width:100%;border:2px solid var(--line);border-radius:12px;padding:12px;font-size:16px;font-family:inherit;resize:vertical;background:#fff}
+textarea:focus,input:focus{outline:none;border-color:var(--brand)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{background:#eef0fa;color:#3d3f66;border-radius:99px;padding:5px 12px;font-size:13.5px}
+.big{font-size:44px;text-align:center;margin:8px 0}
+.word{font-size:34px;font-weight:800;text-align:center;letter-spacing:.5px;margin:4px 0}
+.center{text-align:center}
+.statrow{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:14.5px}
+.statrow .lbl{width:88px;flex:none;font-weight:700}
+.barwrap{flex:1;background:#eef0fa;border-radius:99px;height:14px;overflow:hidden}
+.bar{height:100%;border-radius:99px}
+.statrow .pct{width:52px;flex:none;text-align:right;color:var(--sub);font-weight:700}
+.streak{display:flex;gap:12px;margin:12px 0}
+.streak .box{flex:1;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;border-radius:14px;padding:14px;text-align:center}
+.streak .box.green{background:linear-gradient(135deg,#059669,#10b981)}
+.streak .num{font-size:30px;font-weight:900}
+.streak .cap{font-size:13px;opacity:.9}
+.senlbl{font-weight:700;font-size:14.5px;margin:12px 0 5px}
+.check{font-size:14px;margin-top:4px;font-weight:700}
+.check.ok{color:var(--ok)}.check.bad{color:var(--bad)}
+.model{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.8;margin-top:10px}
+.footerlink{text-align:center;color:var(--sub);font-size:13px;margin-top:18px}
+.progress{color:var(--sub);font-size:13.5px;font-weight:700}
+.mis{color:var(--bad);font-weight:800}
+hr.sep{border:0;border-top:1px solid var(--line);margin:14px 0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+"use strict";
+/* ================= 工具函式 ================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function todayStr(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function yesterdayStr(){ const d=new Date(); d.setDate(d.getDate()-1); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function hashStr(s){ let h=2166136261; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619);} return h>>>0; }
+function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function seededShuffle(arr,rnd){ const a=arr.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+/* ================= 題庫 1：摘要射手（訓練抓重點，不離題） ================= */
+const SUMMARY_BANK = [
+{ title:"小組報告會議", dialog:"A: Did you hear? Our history presentation is worth 30% of the grade!\nB: Wow, we should meet to prepare. How about Tuesday at 2:30?\nA: Sure. Let's use a library study room. I can book it online.\nB: Great. I'll message Daniel and ask him to bring his research section.",
+  opts:["Two classmates arranged a Tuesday meeting at the library to prepare an important history presentation.",
+        "Two friends plan to play basketball at the library on Tuesday afternoon.",
+        "Two classmates complained that their history class is too difficult to pass."],
+  keywords:["classmate","meeting","meet","library","tuesday","presentation","prepare"],
+  model:"Two classmates planned to meet on Tuesday at 2:30 in a library study room to prepare their history presentation, and they will ask Daniel to bring his research." },
+{ title:"實習與選課衝突", dialog:"Student: I got a media company internship, but it conflicts with my required statistics class on Tuesday and Thursday mornings.\nAdvisor: There is an evening section taught by Professor Lin. I can approve the section change.\nStudent: That would be perfect!\nAdvisor: Remember to sign the form and register the internship for credit before the end of the month.",
+  opts:["The advisor helped the student switch to an evening statistics class so the student can do an internship, and reminded him to finish the paperwork this month.",
+        "The student decided to give up the internship because statistics class is more important.",
+        "The advisor and the student had a nice talk about media companies."],
+  keywords:["advisor","internship","evening","statistics","class","form","switch","change"],
+  model:"A student's internship conflicted with his statistics class, so the advisor moved him to Professor Lin's evening section and reminded him to sign the form before the end of the month." },
+{ title:"換班協調", dialog:"A: Can you cover my shift this Saturday? I have a family dinner.\nB: Sure, but could you take my Sunday morning shift next week?\nA: No problem. I'll tell the manager about the change today.",
+  opts:["Two coworkers agreed to swap weekend shifts, and one will inform the manager today.",
+        "Two coworkers had a family dinner together on Saturday night.",
+        "One worker quit his job because he was too busy on weekends."],
+  keywords:["coworker","swap","cover","shift","manager","saturday","sunday"],
+  model:"Two coworkers agreed to swap their weekend shifts, and one of them will tell the manager about the change today." },
+{ title:"改約看診時間", dialog:"Receptionist: I'm sorry, Dr. Chen is sick, so we need to move your Friday appointment.\nPatient: I see. Can I come on Monday at 10 instead?\nReceptionist: Monday at 10 works. I'll send you a confirmation message this afternoon.",
+  opts:["The clinic rescheduled the patient's appointment from Friday to Monday at 10 because the doctor is sick.",
+        "The patient canceled his appointment because he was feeling sick.",
+        "The patient complained that Dr. Chen is always late for appointments."],
+  keywords:["appointment","reschedule","monday","friday","doctor","sick","clinic","move"],
+  model:"Because Dr. Chen is sick, the clinic moved the patient's Friday appointment to Monday at 10 and will send a confirmation message." },
+{ title:"驚喜生日派對", dialog:"A: Let's plan a surprise party for Amy's birthday next Friday!\nB: Good idea. I can order the cake if you book the restaurant.\nA: Deal. Let's keep it a secret and invite the whole team.",
+  opts:["Two colleagues planned a surprise birthday party for Amy next Friday — one will order the cake and the other will book a restaurant.",
+        "Amy invited her whole team to her birthday party at a restaurant.",
+        "Two colleagues argued about which restaurant has the best cake."],
+  keywords:["surprise","party","birthday","amy","cake","restaurant","friday"],
+  model:"Two colleagues are planning a secret surprise party for Amy's birthday next Friday; one will order the cake and the other will book the restaurant." },
+{ title:"退換筆電", dialog:"Customer: This laptop I bought last week won't turn on at all.\nStaff: I'm sorry. Do you have the receipt? We can replace it or give you a refund.\nCustomer: I'd like a replacement, please.\nStaff: Sure, we'll have a new one ready for you tomorrow.",
+  opts:["A customer returned a broken laptop, and the store will give him a replacement tomorrow.",
+        "A customer bought a new laptop because his old one was too slow.",
+        "The store refused to help the customer because he lost the receipt."],
+  keywords:["laptop","broken","replace","replacement","store","return","tomorrow"],
+  model:"A customer's new laptop would not turn on, so the store agreed to replace it and will have a new one ready tomorrow." },
+{ title:"生物報告分工", dialog:"A: Our biology project is due in two weeks. What topic should we pick?\nB: How about plant growth under different kinds of light?\nA: Great idea. I'll set up the experiment, and you can write the report outline.",
+  opts:["Two students chose plant growth under different light as their biology topic and divided the work between them.",
+        "Two students decided to drop the biology class because the project was too hard.",
+        "The teacher gave the students two more weeks to finish the project."],
+  keywords:["students","biology","project","plant","light","topic","experiment","outline"],
+  model:"Two students picked plant growth under different light for their biology project; one will set up the experiment and the other will write the outline." },
+{ title:"室友分家事", dialog:"A: Our apartment is a mess. Let's split the chores.\nB: OK. I'll do the kitchen and the trash if you handle the bathroom and the floors.\nA: Deal. Let's each do our part every Saturday morning.",
+  opts:["Two roommates divided the housework and agreed to clean every Saturday morning.",
+        "Two roommates decided to move to a bigger and cleaner apartment.",
+        "One roommate refused to clean the bathroom, so they had a big fight."],
+  keywords:["roommate","chores","clean","split","saturday","housework","divide"],
+  model:"Two roommates split the chores — one takes the kitchen and trash, the other the bathroom and floors — and they will clean every Saturday morning." },
+{ title:"改買下一班車票", dialog:"Traveler: Two tickets for the 3 o'clock train to Taichung, please.\nAgent: I'm sorry, the 3 o'clock is sold out. There's a 4:30 train with window seats available.\nTraveler: OK, two tickets for the 4:30 then. Can I pay by card?\nAgent: Of course.",
+  opts:["The traveler bought two tickets for the 4:30 train because the 3 o'clock train was sold out.",
+        "The traveler decided to drive to Taichung because train tickets were too expensive.",
+        "The traveler complained that the train to Taichung was delayed again."],
+  keywords:["ticket","train","4:30","sold out","taichung","bought","two"],
+  model:"Because the 3 o'clock train to Taichung was sold out, the traveler bought two tickets for the 4:30 train and paid by card." },
+{ title:"健身房方案", dialog:"Staff: Our monthly plan is $900, but the yearly plan saves you 20%.\nCustomer: Does the yearly plan include the swimming pool?\nStaff: Yes, plus one free coaching session every month.\nCustomer: Then I'll take the yearly plan, starting this Monday.",
+  opts:["The customer chose the yearly gym plan, which includes the pool and free coaching, and will start on Monday.",
+        "The customer thought the gym was too expensive and decided to leave.",
+        "The customer signed up for swimming lessons because he cannot swim."],
+  keywords:["gym","yearly","plan","pool","monday","coach","membership"],
+  model:"The customer signed up for the yearly gym plan because it is cheaper and includes the pool and monthly coaching, starting this Monday." }
+];
+
+/* ================= 題庫 2：文法急診室（取材自你考卷上的真實錯誤） ================= */
+const GRAMMAR_BANK = [
+{ q:"Last week I ___ to Puli with my team.", opts:["went","had go","have went"], a:0, tag:"時態",
+  why:"有明確過去時間（last week）就用過去簡單式 went。你考卷寫過 “I had go to PO-LI” — had 後面不能接原形 go。" },
+{ q:"I have never ___ to the United States.", opts:["been","went","go"], a:0, tag:"時態",
+  why:"完成式要用過去分詞：have been to（去過）。你考卷寫過 “I have not went” — went 是過去式，不是過去分詞。" },
+{ q:"We spent three days ___ with the children.", opts:["playing","played","play"], a:0, tag:"句型",
+  why:"spend + 時間 + V-ing 是固定句型。你考卷寫過 “We spend three days played with them”。" },
+{ q:"The children needed somebody ___ with them.", opts:["to talk","talked","talks"], a:0, tag:"句型",
+  why:"need somebody to do something。你考卷寫過 “needed somebody talked with them”。" },
+{ q:"There ___ three vegetables on the counter.", opts:["are","is","be"], a:0, tag:"單複數",
+  why:"three vegetables 是複數，要用 There are。你口說說過 “there is three vegetables”。" },
+{ q:"There ___ a plant next to the laptop.", opts:["is","are","have"], a:0, tag:"單複數",
+  why:"a plant 是單數用 is。另外「有」不能說 there have，中文直翻是常見陷阱。" },
+{ q:"When I help people, I ___ very happy.", opts:["feel","fell","felt"], a:0, tag:"混淆字",
+  why:"feel（感覺，現在式）/ fell（fall 的過去式，跌倒）。你考卷寫過 “when I fell happy”。" },
+{ q:"Yesterday I ___ off my bike and hurt my knee.", opts:["fell","feel","feeling"], a:0, tag:"混淆字",
+  why:"這裡是「跌落」，fall 的過去式 fell。跟 feel（感覺）長得像但意思完全不同。" },
+{ q:"If I can pick again, I will still ___ this job.", opts:["choose","chose","chosen"], a:0, tag:"混淆字",
+  why:"will 後面接原形 choose。chose 是過去式。你考卷寫過 “I will chose enjoyable work”。" },
+{ q:"Last year he ___ to study abroad instead of working.", opts:["chose","choose","choosing"], a:0, tag:"混淆字",
+  why:"過去的決定用過去式 chose。choose（現在）/ chose（過去）/ chosen（過去分詞）。" },
+{ q:"I practice English every day to ___ my speaking.", opts:["improve","provide","prove"], a:0, tag:"混淆字",
+  why:"improve＝進步、提升。你考卷寫過 “I can't provide my English” — provide 是「提供」。" },
+{ q:"The church can ___ free meals for elderly people.", opts:["provide","improve","product"], a:0, tag:"混淆字",
+  why:"provide＝提供（provide something for someone）。跟 improve（改善）要分清楚。" },
+{ q:"She is wearing purple ___.", opts:["clothes","cloth","close"], a:0, tag:"混淆字",
+  why:"clothes（衣服，恆為複數）/ cloth（布料）。你考卷寫過 “has purple cloth”。發音：clothes 有 /z/ 結尾。" },
+{ q:"I love many kinds of ___, like basketball and soccer.", opts:["sports","sport","spots"], a:0, tag:"混淆字",
+  why:"many kinds of + 複數 sports。你口說被辨識成 “spelled”，表示 sports 的字尾 -ts 沒發清楚。" },
+{ q:"Practice ___ perfect.", opts:["makes","make","making"], a:0, tag:"單複數",
+  why:"Practice 是不可數名詞當單數主詞，動詞加 s：Practice makes perfect。你考卷寫過 “practice make perfect”。" },
+{ q:"His three-pointers ___ amazing.", opts:["are","is","be"], a:0, tag:"單複數",
+  why:"three-pointers 複數用 are。你口說說過 “he's three points is very good”，正確說法是 His three-pointers are great。" },
+{ q:"We will invite ___ classmate Daniel to join us.", opts:["our","we","us"], a:0, tag:"代名詞",
+  why:"名詞前面用所有格 our。你考卷寫過 “invite they classmate” — they 要改成 their／our。" },
+{ q:"They want to go to the library with ___ classmates.", opts:["their","they","them"], a:0, tag:"代名詞",
+  why:"classmates 前面要用所有格 their。they（主格）/ them（受格）/ their（所有格）。" },
+{ q:"After praying, my mind is ___.", opts:["clear","clearly","clean"], a:0, tag:"詞性",
+  why:"be 動詞後面接形容詞 clear。clearly 是副詞。你口說說過 “my mind is clearly”。" },
+{ q:"My grandmother cooks really ___.", opts:["well","good","goodly"], a:0, tag:"詞性",
+  why:"修飾動詞 cooks 要用副詞 well。good 是形容詞（The food is good）。" },
+{ q:"If it ___ tomorrow, I will take an umbrella.", opts:["rains","rain","will rain"], a:0, tag:"時態",
+  why:"if 條件句用現在式代替未來式：If it rains, I will...。" },
+{ q:"I enjoy ___ with people from different places.", opts:["talking","talk","to talking"], a:0, tag:"句型",
+  why:"enjoy + V-ing。你口說常說 “I like talk with people”，要說 I like talking／I like to talk。" },
+{ q:"I really want ___ San Francisco someday.", opts:["to visit","visit","visiting"], a:0, tag:"句型",
+  why:"want + to V。want to visit。" },
+{ q:"___ the pay is low, I love my job at the church.", opts:["Even though","Even","Despite of"], a:0, tag:"連接詞",
+  why:"Even though + 子句（雖然…）。你考卷寫過 “Even the pay is a little” — even 單獨不能當連接詞，而且「薪水少」是 the pay is low。" },
+{ q:"It ___ heavily now, so take an umbrella.", opts:["is raining","rains","rain"], a:0, tag:"時態",
+  why:"now＝正在發生，用現在進行式 is raining。你口說說過 “it is rain today”，rain 當動詞要加 ing。" },
+{ q:"He is waiting ___ the bus at the bus stop.", opts:["for","to","at"], a:0, tag:"介系詞",
+  why:"wait for + 等的對象。wait for the bus。" },
+{ q:"___ up early is difficult for me after a tiring day.", opts:["Getting","Get","Got"], a:0, tag:"句型",
+  why:"動名詞當主詞：Getting up early is difficult。你口說說過 “when I get up... is difficult”。" },
+{ q:"My team and I did a good ___ serving the children.", opts:["job","joy","work"], a:0, tag:"混淆字",
+  why:"did a good job＝做得好。你考卷寫過 “did a good joy” — job（工作）/ joy（喜樂）拼字很像要小心。" },
+{ q:"The tickets are ___ expensive, but I still want to go.", opts:["a little","a few","little a"], a:0, tag:"用字",
+  why:"a little + 形容詞（有點貴）。a few 只能接可數複數名詞。" },
+{ q:"I look forward to ___ you next week.", opts:["seeing","see","saw"], a:0, tag:"句型",
+  why:"look forward to + V-ing，這裡的 to 是介系詞。" },
+{ q:"Praying every morning ___ me feel peaceful.", opts:["makes","make","making"], a:0, tag:"句型",
+  why:"make somebody + 原形動詞（makes me feel）。主詞是動名詞片語，動詞加 s。你口說說過 “it had me help me feel comfortable”。" },
+{ q:"I ___ basketball almost every day since college.", opts:["have played","play","played"], a:0, tag:"時態",
+  why:"since（自從）搭配完成式：have played ... since college。" },
+{ q:"She ___ a delicious dinner for her children right now.", opts:["is cooking","cooks","cooked"], a:0, tag:"時態",
+  why:"right now 用現在進行式。看圖口說描述動作時，多用 is/are + V-ing。" },
+{ q:"I want to watch the Warriors ___ live in San Francisco.", opts:["play","to playing","played"], a:0, tag:"句型",
+  why:"watch somebody + 原形動詞：watch the Warriors play。" }
+];
+
+/* ================= 題庫 3：看圖造句機（三層句型：動作→位置→推測） ================= */
+const PHOTO_BANK = [
+{ emoji:"☕", scene:"咖啡廳窗邊：一個人坐在筆電前工作，桌上有一杯咖啡，旁邊有一盆植物。",
+  vocab:["work on a laptop 用筆電工作","a cup of coffee 一杯咖啡","plant 植物","by the window 在窗邊","focused 專注的"],
+  model:["A person is working on a laptop in a café by the window.","There is a cup of coffee next to the laptop, and a small plant sits nearby.","She looks focused, and maybe she is writing an important report."] },
+{ emoji:"🍳", scene:"廚房：一位媽媽正在爐子上攪拌一鍋冒煙的湯，流理台上有蔬菜和砧板。",
+  vocab:["stir a pot 攪拌鍋子","steaming 冒著熱氣的","stove 爐子","vegetables 蔬菜","cutting board 砧板","counter 流理台"],
+  model:["A mother is stirring a steaming pot on the stove.","There are fresh vegetables and a cutting board on the counter.","She looks happy, and maybe she is cooking dinner for her children."] },
+{ emoji:"🌧", scene:"下雨的公車站：一個人撐著傘，一輛公車正在駛近，雨下得很大。",
+  vocab:["hold an umbrella 撐傘","bus stop 公車站","approach 駛近","heavy rain 大雨","wait for 等待"],
+  model:["A man is holding an umbrella and waiting at a bus stop.","There is a bus coming down the street in the heavy rain.","He looks a little cold, and maybe he is on his way to work."] },
+{ emoji:"⚽", scene:"綠色草地上兩個小孩在踢足球，其中一個正把球踢向球門。",
+  vocab:["kick the ball 踢球","toward the goal 朝球門","field 草地/球場","excited 興奮的"],
+  model:["Two children are playing soccer on a green field.","There is a goal at the end of the field, and one boy is kicking the ball toward it.","They look excited, and maybe they are practicing for a school game."] },
+{ emoji:"📚", scene:"圖書館裡：一位學生在讀一本厚厚的書，身後是一排排書架，桌上放著筆記本。",
+  vocab:["thick book 厚書","bookshelves 書架","take notes 做筆記","prepare for 為…準備"],
+  model:["A student is reading a thick book in the library.","There are many bookshelves behind her and a notebook on the desk.","She looks tired, and maybe she is preparing for a final exam."] },
+{ emoji:"🏀", scene:"公園的戶外籃球場：一位年輕人正在投籃，兩個朋友在籃框下等球。",
+  vocab:["shoot a basketball 投籃","outdoor court 戶外球場","hoop 籃框","confident 有自信的"],
+  model:["A young man is shooting a basketball at an outdoor court.","There are two friends waiting under the hoop.","He looks confident, and maybe he practices here every day."] },
+{ emoji:"🎂", scene:"生日派對：一個女孩正在吹蛋糕上的蠟燭，牆上有氣球，桌上有禮物。",
+  vocab:["blow out the candles 吹蠟燭","balloons 氣球","gifts 禮物","make a wish 許願"],
+  model:["A girl is blowing out the candles on her birthday cake.","There are balloons on the wall and gifts on the table.","She looks excited, and maybe she is making a wish."] },
+{ emoji:"🚉", scene:"火車站月台：一位女士拉著行李箱快步走，一列火車正進站。",
+  vocab:["pull a suitcase 拉行李箱","platform 月台","arrive 進站/抵達","in a hurry 匆忙"],
+  model:["A woman is pulling a suitcase on the platform.","There is a train arriving at the station.","She looks like she is in a hurry, and maybe she is going on a business trip."] }
+];
+const PREPS = ["on","in","next to","near","under","behind","in front of","by","beside","at the","toward","down the"];
+
+/* ================= 題庫 4：發音矯正室（你被語音辨識聽錯的字） ================= */
+const PRON_BANK = [
+{ word:"Warriors", misheard:"worries", sent:"I want to watch the Warriors play live.",
+  tip:"三個音節 WAR-ri-ors，開頭是「沃-r」（嘴唇先圓）。被聽成 worries（擔心）表示第一個母音發成了「we」。", accept:["warriors","warrior"] },
+{ word:"gym", misheard:"dream", sent:"I go to the gym every morning.",
+  tip:"開頭是 /dʒ/（雞的 j 音），一個音節 jim。被聽成 dream 表示多了 r 的滑音。", accept:["gym","jim"] },
+{ word:"three", misheard:"sweet / shoot", sent:"He made three three-pointers in a row.",
+  tip:"th 要咬舌尖：舌尖輕碰上排牙齒再送氣，然後 /riː/。不咬舌就會變成 s 或 f 的音。", accept:["three","3"] },
+{ word:"sports", misheard:"spelled", sent:"I love many kinds of sports.",
+  tip:"字尾 -ts 要發出來：spor-TS。中文母語者常吃掉字尾子音，導致整個字被聽錯。", accept:["sports","sport"] },
+{ word:"clothes", misheard:"close / cloth", sent:"She is wearing purple clothes.",
+  tip:"/kloʊðz/ — 母音是「歐」，字尾是 /ðz/（像 close 加咬舌）。cloth 是布料，母音不同。", accept:["clothes"] },
+{ word:"feel", misheard:"fell / fill", sent:"I feel happy when I help people.",
+  tip:"長母音 /iː/ 要拉長：fee—l。發短了就變 fill，發成 /ɛ/ 就變 fell（跌倒）。", accept:["feel","feels"] },
+{ word:"work", misheard:"walk", sent:"I work in a church in Taoyuan.",
+  tip:"work 是 /wɜːr/（嘴巴放鬆捲舌）；walk 是 /wɔːk/（嘴巴張開沒有 r）。兩個字意思差很多。", accept:["work","works"] },
+{ word:"world", misheard:"word / were", sent:"We can contribute to the world.",
+  tip:"/wɜːrld/ — 捲舌之後還有 -ld 兩個子音要收尾：wor-l-d。", accept:["world"] },
+{ word:"church", misheard:"search / charge", sent:"I serve in a church every week.",
+  tip:"前後都是 /tʃ/（吃的 ch 音）：CHur-CH。中間捲舌 /ɜːr/。", accept:["church"] },
+{ word:"teach", misheard:"touch / titch", sent:"I teach the students many things.",
+  tip:"長母音 /iː/：tea-ch。發太短會被聽成 touch（碰）。你的考卷就出現過 teach 被聽成 touch。", accept:["teach","teaches"] },
+{ word:"points", misheard:"pines / pons", sent:"His three-point shots are amazing.",
+  tip:"/pɔɪnts/ — 母音是「歐-伊」滑音，字尾 -nts 三個子音都要到位。", accept:["points","point","three-point","three point"] },
+{ word:"usually", misheard:"user re / u re", sent:"I usually read my Bible in the morning.",
+  tip:"/ˈjuːʒuəli/ 四個音節：YU-zhu-a-li，中間是 /ʒ/（輕輕的「日」音）。", accept:["usually"] }
+];
+
+/* 給每題一個固定 id（弱點追蹤用） */
+SUMMARY_BANK.forEach((x,i)=>x.id="s"+i);
+GRAMMAR_BANK.forEach((x,i)=>x.id="g"+i);
+PHOTO_BANK.forEach((x,i)=>x.id="p"+i);
+PRON_BANK.forEach((x,i)=>x.id="r"+i);
+
+/* ================= 資料存取 ================= */
+const KEY = "detDaily.v1";
+function loadDB(){
+  let d = {};
+  try { d = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ d = {}; }
+  const base = { streak:0, lastDone:"", totalDays:0, days:{},
+    wrong:{ summary:[], grammar:[], pron:[] },
+    acc:{ summary:[0,0], grammar:[0,0], photo:[0,0], pron:[0,0] } };
+  const db = Object.assign({}, base, d);
+  db.wrong = Object.assign({}, base.wrong, d.wrong || {});
+  db.acc = Object.assign({}, base.acc, d.acc || {});
+  return db;
+}
+let DB = loadDB();
+function saveDB(){ localStorage.setItem(KEY, JSON.stringify(DB)); }
+function markWrong(type,id,isWrong){
+  if(!DB.wrong[type]) return;
+  const arr = DB.wrong[type];
+  const i = arr.indexOf(id);
+  if(isWrong && i<0) arr.push(id);
+  if(!isWrong && i>=0) arr.splice(i,1);
+}
+
+/* ================= 語音 ================= */
+function speak(text, rate){
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US"; u.rate = rate || 0.85;
+    const v = speechSynthesis.getVoices().find(v=>v.lang && v.lang.indexOf("en")===0);
+    if(v) u.voice = v;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+if("speechSynthesis" in window){ speechSynthesis.getVoices(); }
+const SRClass = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+let activeRec = null;
+function recognize(onResult, onErr){
+  const r = new SRClass();
+  r.lang = "en-US"; r.interimResults = false; r.maxAlternatives = 5;
+  r.onresult = e => {
+    const alts = [];
+    for(let i=0;i<e.results[0].length;i++) alts.push(e.results[0][i].transcript);
+    onResult(alts);
+  };
+  r.onerror = e => onErr(e.error);
+  r.onend = () => { activeRec = null; };
+  activeRec = r;
+  r.start();
+}
+
+/* ================= Session ================= */
+const MODULE_NAME = { summary:"摘要射手", grammar:"文法急診室", photo:"看圖造句機", pron:"發音矯正室" };
+const MODULE_CLS  = { summary:"summary", grammar:"grammar", photo:"photo", pron:"pron" };
+let S = null;
+
+function pickItems(bank, wrongIds, count, rnd){
+  const wrongFirst = seededShuffle(bank.filter(x=>wrongIds.indexOf(x.id)>=0), rnd);
+  const rest = seededShuffle(bank.filter(x=>wrongIds.indexOf(x.id)<0), rnd);
+  return wrongFirst.slice(0,2).concat(rest).slice(0,count);
+}
+function weakestModule(){
+  let worst = null, worstRate = 2;
+  ["summary","grammar","pron"].forEach(m=>{
+    const [c,t] = DB.acc[m];
+    if(t >= 5){ const rate = c/t; if(rate < worstRate){ worstRate = rate; worst = m; } }
+  });
+  return worstRate < 0.8 ? worst : null;
+}
+function buildDailyQueue(){
+  const rnd = mulberry32(hashStr(todayStr()));
+  const counts = { summary:3, grammar:8, photo:1, pron:4 };
+  const weak = weakestModule();
+  if(weak) counts[weak] += 2;
+  const q = [];
+  pickItems(SUMMARY_BANK, DB.wrong.summary, counts.summary, rnd).forEach(it=>q.push({type:"summary",item:it}));
+  pickItems(GRAMMAR_BANK, DB.wrong.grammar, counts.grammar, rnd).forEach(it=>q.push({type:"grammar",item:it}));
+  pickItems(PHOTO_BANK, [], counts.photo, rnd).forEach(it=>q.push({type:"photo",item:it}));
+  pickItems(PRON_BANK, DB.wrong.pron, counts.pron, rnd).forEach(it=>q.push({type:"pron",item:it}));
+  return q;
+}
+function buildFreeQueue(type){
+  const rnd = mulberry32(hashStr(todayStr()+"-free-"+Math.floor(Math.random()*1e6)));
+  const counts = { summary:4, grammar:10, photo:2, pron:6 };
+  const bank = { summary:SUMMARY_BANK, grammar:GRAMMAR_BANK, photo:PHOTO_BANK, pron:PRON_BANK }[type];
+  const wrong = DB.wrong[type] || [];
+  return pickItems(bank, wrong, counts[type], rnd).map(it=>({type:type,item:it}));
+}
+function startSession(mode, type){
+  if(activeRec){ try{activeRec.abort();}catch(e){} }
+  const queue = mode==="daily" ? buildDailyQueue() : buildFreeQueue(type);
+  S = { mode:mode, queue:queue, i:0, left:600, timerId:null,
+        res:{ summary:[0,0], grammar:[0,0], photo:[0,0], pron:[0,0] } };
+  if(mode==="daily"){
+    S.timerId = setInterval(()=>{
+      S.left--;
+      const el = $("#timer");
+      if(el){
+        const m = Math.floor(S.left/60), s = S.left%60;
+        el.textContent = "⏱ " + m + ":" + String(s).padStart(2,"0");
+        el.classList.toggle("warn", S.left <= 60);
+      }
+      if(S.left <= 0) endSession();
+    }, 1000);
+  }
+  renderCurrent();
+}
+function record(type, gained, total){
+  S.res[type][0] += gained; S.res[type][1] += total;
+  DB.acc[type][0] += gained; DB.acc[type][1] += total;
+  saveDB();
+}
+function next(){
+  S.i++;
+  if(S.i >= S.queue.length) endSession(); else renderCurrent();
+}
+function endSession(){
+  if(S && S.timerId) clearInterval(S.timerId);
+  if(activeRec){ try{activeRec.abort();}catch(e){} }
+  const today = todayStr();
+  if(S.mode === "daily" && DB.lastDone !== today){
+    DB.streak = (DB.lastDone === yesterdayStr()) ? DB.streak + 1 : 1;
+    DB.lastDone = today;
+    DB.totalDays = (DB.totalDays || 0) + 1;
+  }
+  DB.days[today] = S.res;
+  saveDB();
+  renderResult();
+}
+
+/* ================= 畫面 ================= */
+function topbarHTML(){
+  const prog = "第 " + (S.i+1) + " / " + S.queue.length + " 題";
+  const timer = S.mode==="daily"
+    ? '<span class="pill" id="timer">⏱ ' + Math.floor(S.left/60) + ":" + String(S.left%60).padStart(2,"0") + "</span>"
+    : '<span class="pill">自由練習</span>';
+  return '<div class="topbar"><span class="pill progress">' + prog + "</span>" + timer +
+         '<button class="btn small ghost" style="margin:0" onclick="confirmQuit()">結束</button></div>';
+}
+function confirmQuit(){ if(confirm("要提前結束這次練習嗎？已作答的成績會保留。")) endSession(); }
+
+function renderHome(){
+  if(S && S.timerId) clearInterval(S.timerId);
+  S = null;
+  const today = todayStr();
+  const doneToday = DB.lastDone === today;
+  let statsHTML = "";
+  ["summary","grammar","photo","pron"].forEach(m=>{
+    const [c,t] = DB.acc[m];
+    const pct = t ? Math.round(c/t*100) : 0;
+    const color = { summary:"var(--sum)", grammar:"var(--gra)", photo:"var(--pho)", pron:"var(--pro)" }[m];
+    statsHTML += '<div class="statrow"><span class="lbl">' + MODULE_NAME[m] + '</span>' +
+      '<div class="barwrap"><div class="bar" style="width:' + (t?pct:0) + '%;background:' + color + '"></div></div>' +
+      '<span class="pct">' + (t ? pct + "%" : "—") + "</span></div>";
+  });
+  $("#app").innerHTML =
+    '<h1>🎯 DET 每日特訓</h1>' +
+    '<p class="sub">針對你的弱項：摘要抓重點、動詞時態、易混淆字、看圖描述、發音。每天 10 分鐘。</p>' +
+    '<div class="streak">' +
+      '<div class="box"><div class="num">' + DB.streak + '</div><div class="cap">連續天數 🔥</div></div>' +
+      '<div class="box green"><div class="num">' + (DB.totalDays||0) + '</div><div class="cap">累積練習天數</div></div>' +
+    '</div>' +
+    (doneToday ? '<div class="explain ok">✅ 今天已完成特訓！想加練可以用下面的自由練習。</div>' : "") +
+    '<button class="btn" onclick="startSession(\'daily\')">' + (doneToday ? "再練一輪（不影響連續天數）" : "🚀 開始今日 10 分鐘特訓") + '</button>' +
+    '<div class="card"><h2>📊 各關卡正確率</h2>' + statsHTML +
+      '<p class="sub" style="margin-top:8px">正確率最低的關卡，隔天會自動多出 2 題。</p></div>' +
+    '<div class="card"><h2>🎮 自由練習（不計時）</h2>' +
+      '<button class="btn small" style="background:var(--sum)" onclick="startSession(\'free\',\'summary\')">摘要射手</button>' +
+      '<button class="btn small" style="background:var(--gra)" onclick="startSession(\'free\',\'grammar\')">文法急診室</button>' +
+      '<button class="btn small" style="background:var(--pho)" onclick="startSession(\'free\',\'photo\')">看圖造句機</button>' +
+      '<button class="btn small" style="background:var(--pro)" onclick="startSession(\'free\',\'pron\')">發音矯正室</button>' +
+    '</div>' +
+    '<div class="footerlink">題庫取材自你兩次 DET 模擬考的真實錯誤 · 資料只存在這台裝置</div>';
+}
+
+function renderCurrent(){
+  const cur = S.queue[S.i];
+  if(cur.type==="summary") renderSummaryQ(cur.item);
+  else if(cur.type==="grammar") renderGrammarQ(cur.item);
+  else if(cur.type==="photo") renderPhotoQ(cur.item);
+  else renderPronQ(cur.item);
+  window.scrollTo(0,0);
+}
+
+/* ---- 摘要射手 ---- */
+function renderSummaryQ(item){
+  const rnd = mulberry32(hashStr(todayStr()+item.id));
+  const order = seededShuffle([0,1,2], rnd);
+  let optsHTML = "";
+  order.forEach(oi=>{
+    optsHTML += '<button class="opt" data-oi="' + oi + '" onclick="answerSummary(this,' + oi + ')">' + esc(item.opts[oi]) + "</button>";
+  });
+  $("#app").innerHTML = topbarHTML() +
+    '<div class="card"><span class="tag summary">摘要射手 · ' + esc(item.title) + '</span>' +
+    '<p class="sub">先讀對話，找出<b>正確的摘要</b>。小心：離題選項長得很像！</p>' +
+    '<div class="dialog">' + esc(item.dialog) + '</div>' +
+    '<div id="opts">' + optsHTML + '</div>' +
+    '<div id="step2"></div></div>';
+  window._sumItem = item;
+}
+function answerSummary(btn, oi){
+  const item = window._sumItem;
+  const correct = oi === 0;
+  document.querySelectorAll("#opts .opt").forEach(b=>{
+    b.disabled = true;
+    if(Number(b.dataset.oi) === 0) b.classList.add("correct");
+  });
+  if(!correct) btn.classList.add("wrong");
+  record("summary", correct?1:0, 1);
+  markWrong("summary", item.id, !correct);
+  saveDB();
+  $("#step2").innerHTML =
+    '<div class="explain ' + (correct?"ok":"bad") + '">' + (correct ? "✅ 答對了！你抓到重點了。" : "❌ 這個選項離題或細節錯了。DET 摘要題最怕答非所問——先問自己：他們<b>決定了什麼</b>？") + "</div>" +
+    '<div class="explain info">📐 摘要公式：<b>誰 ＋ 決定/做了什麼 ＋ 時間/地點 ＋ 下一步</b></div>' +
+    '<p class="senlbl">✍️ 換你：用一句英文寫出這段對話的摘要</p>' +
+    '<textarea id="sumInput" rows="3" placeholder="Two people..."></textarea>' +
+    '<button class="btn small" onclick="checkSummaryWrite()">檢查我的摘要</button>' +
+    '<div id="sumFeedback"></div>';
+}
+function checkSummaryWrite(){
+  const item = window._sumItem;
+  const text = ($("#sumInput").value || "").toLowerCase();
+  const hits = item.keywords.filter(k=>text.indexOf(k)>=0);
+  let fb;
+  if(text.trim().length < 15) fb = '<div class="explain bad">句子太短了。試著把「誰、做什麼、何時何地、下一步」都放進去。</div>';
+  else if(hits.length >= 3) fb = '<div class="explain ok">👍 很好！你有寫到關鍵字：' + esc(hits.join(", ")) + '</div>';
+  else fb = '<div class="explain bad">有點偏了，只抓到 ' + hits.length + ' 個關鍵點。對照下面的範例，看看漏了什麼。</div>';
+  $("#sumFeedback").innerHTML = fb +
+    '<div class="model">💡 參考摘要：<br>' + esc(item.model) + '</div>' +
+    '<button class="btn" onclick="next()">下一題 →</button>';
+}
+
+/* ---- 文法急診室 ---- */
+function renderGrammarQ(item){
+  const rnd = mulberry32(hashStr(todayStr()+item.id));
+  const order = seededShuffle([0,1,2], rnd);
+  let optsHTML = "";
+  order.forEach(oi=>{
+    optsHTML += '<button class="opt" data-oi="' + oi + '" onclick="answerGrammar(this,' + oi + ')">' + esc(item.opts[oi]) + "</button>";
+  });
+  $("#app").innerHTML = topbarHTML() +
+    '<div class="card"><span class="tag grammar">文法急診室 · ' + esc(item.tag) + '</span>' +
+    '<h2 style="line-height:1.6">' + esc(item.q).replace("___", '<span style="color:var(--gra);font-weight:900">＿＿＿</span>') + '</h2>' +
+    '<div id="opts">' + optsHTML + '</div>' +
+    '<div id="gFeedback"></div></div>';
+  window._graItem = item;
+}
+function answerGrammar(btn, oi){
+  const item = window._graItem;
+  const correct = oi === item.a;
+  document.querySelectorAll("#opts .opt").forEach(b=>{
+    b.disabled = true;
+    if(Number(b.dataset.oi) === item.a) b.classList.add("correct");
+  });
+  if(!correct) btn.classList.add("wrong");
+  record("grammar", correct?1:0, 1);
+  markWrong("grammar", item.id, !correct);
+  saveDB();
+  const full = item.q.replace("___", item.opts[item.a]);
+  $("#gFeedback").innerHTML =
+    '<div class="explain ' + (correct?"ok":"bad") + '">' + (correct?"✅ 答對！":"❌ 再想一下。") + " " + esc(item.why) + "</div>" +
+    '<div class="explain info">🔊 完整句子：' + esc(full) + ' <button class="btn small ghost" onclick="speak(' + JSON.stringify(full).replace(/"/g,"&quot;") + ')">聽發音</button></div>' +
+    '<button class="btn" onclick="next()">下一題 →</button>';
+}
+
+/* ---- 看圖造句機 ---- */
+function renderPhotoQ(item){
+  let chips = "";
+  item.vocab.forEach(v=>{ chips += '<span class="chip">' + esc(v) + "</span>"; });
+  $("#app").innerHTML = topbarHTML() +
+    '<div class="card"><span class="tag photo">看圖造句機</span>' +
+    '<div class="big">' + item.emoji + '</div>' +
+    '<p class="sub center">' + esc(item.scene) + '</p>' +
+    '<div class="chips">' + chips + '</div>' +
+    '<p class="sub">DET 看圖題高分祕訣：<b>寫 3 種不同句型</b>，不要只用 and 一直串！</p>' +
+    '<p class="senlbl">第 1 句｜人物＋正在做的動作（用 is/are + V-ing）</p>' +
+    '<textarea id="ph1" rows="2" placeholder="A person is ..."></textarea>' +
+    '<p class="senlbl">第 2 句｜物品＋位置（用 There is/are + on/next to/near...）</p>' +
+    '<textarea id="ph2" rows="2" placeholder="There is ..."></textarea>' +
+    '<p class="senlbl">第 3 句｜推測或感受（用 looks / maybe / seems）</p>' +
+    '<textarea id="ph3" rows="2" placeholder="She looks ... Maybe ..."></textarea>' +
+    '<button class="btn" onclick="checkPhoto()">檢查我的三句</button>' +
+    '<div id="phFeedback"></div></div>';
+  window._phoItem = item;
+}
+function checkPhoto(){
+  const item = window._phoItem;
+  const s1 = ($("#ph1").value||"").trim(), s2 = ($("#ph2").value||"").trim(), s3 = ($("#ph3").value||"").trim();
+  const c1 = /\b(is|are)\b/i.test(s1) && /\w+ing\b/i.test(s1);
+  const c2 = /^there\s+(is|are)\b/i.test(s2) && PREPS.some(p=>s2.toLowerCase().indexOf(p)>=0);
+  const c3 = /(look|looks|maybe|seems|might|perhaps|probably)/i.test(s3);
+  const score = (c1?1:0)+(c2?1:0)+(c3?1:0);
+  record("photo", score, 3);
+  const line = (ok,msg)=>'<div class="check ' + (ok?"ok":"bad") + '">' + (ok?"✓ ":"✗ ") + msg + "</div>";
+  let modelHTML = "";
+  item.model.forEach((m,i)=>{ modelHTML += (i+1) + ". " + esc(m) + "<br>"; });
+  $("#phFeedback").innerHTML =
+    line(c1, "第 1 句：要有 is/are ＋ 動詞ing（例如 is stirring）") +
+    line(c2, "第 2 句：要以 There is/are 開頭，並用位置介系詞（on / next to / near…）") +
+    line(c3, "第 3 句：要有推測字（looks / maybe / seems…）") +
+    '<div class="model">💡 參考答案：<br>' + modelHTML +
+      '<button class="btn small ghost" onclick="speak(' + JSON.stringify(item.model.join(" ")).replace(/"/g,"&quot;") + ')">🔊 聽整段</button></div>' +
+    '<button class="btn" onclick="next()">下一題 →</button>';
+}
+
+/* ---- 發音矯正室 ---- */
+function renderPronQ(item){
+  const hasSR = !!SRClass;
+  $("#app").innerHTML = topbarHTML() +
+    '<div class="card"><span class="tag pron">發音矯正室</span>' +
+    '<div class="word">' + esc(item.word) + '</div>' +
+    '<p class="sub center">上次機器把它聽成 <span class="mis">' + esc(item.misheard) + '</span></p>' +
+    '<div class="explain info">🗣 ' + esc(item.tip) + '</div>' +
+    '<div class="dialog">' + esc(item.sent) + '</div>' +
+    '<div class="center">' +
+      '<button class="btn small ghost" onclick="speak(' + JSON.stringify(item.word).replace(/"/g,"&quot;") + ', 0.7)">🔊 聽單字（慢）</button>' +
+      '<button class="btn small ghost" onclick="speak(' + JSON.stringify(item.sent).replace(/"/g,"&quot;") + ')">🔊 聽句子</button>' +
+    '</div>' +
+    (hasSR
+      ? '<button class="btn" id="recBtn" onclick="startPronRec()">🎙 按下開始說（唸單字或整句）</button><div id="prFeedback"></div>'
+      : '<div class="explain bad">此瀏覽器不支援語音辨識（建議用 Chrome 或 Edge）。請聽發音後自己唸 3 次。</div>' +
+        '<button class="btn small" onclick="pronSelf(true)">我唸得出來 ✓</button>' +
+        '<button class="btn small ghost" onclick="pronSelf(false)">還不太行，下次再練</button>') +
+    '</div>';
+  window._proItem = item;
+  window._proTries = 0;
+}
+function pronSelf(ok){
+  const item = window._proItem;
+  record("pron", ok?1:0, 1);
+  markWrong("pron", item.id, !ok);
+  saveDB();
+  next();
+}
+function startPronRec(){
+  const btn = $("#recBtn");
+  btn.disabled = true; btn.textContent = "🎙 聆聽中…請開始說";
+  recognize(alts => pronResult(alts), err => {
+    btn.disabled = false; btn.textContent = "🎙 按下開始說（唸單字或整句）";
+    $("#prFeedback").innerHTML = '<div class="explain bad">錄音失敗（' + esc(err) + '）。請確認已允許使用麥克風，再試一次。</div>';
+  });
+}
+function pronResult(alts){
+  const item = window._proItem;
+  window._proTries++;
+  const heard = alts[0] || "";
+  const matched = alts.some(a => item.accept.some(acc => a.toLowerCase().indexOf(acc) >= 0));
+  const btn = $("#recBtn");
+  if(btn){ btn.disabled = false; btn.textContent = "🎙 再說一次"; }
+  if(matched){
+    record("pron", 1, 1);
+    markWrong("pron", item.id, false);
+    saveDB();
+    $("#prFeedback").innerHTML =
+      '<div class="explain ok">🎉 成功！機器聽到了「' + esc(item.word) + '」。<br>它聽到的完整內容：“' + esc(heard) + '”</div>' +
+      '<button class="btn" onclick="next()">下一題 →</button>';
+  } else {
+    const giveUp = window._proTries >= 3;
+    if(giveUp){
+      record("pron", 0, 1);
+      markWrong("pron", item.id, true);
+      saveDB();
+    }
+    $("#prFeedback").innerHTML =
+      '<div class="explain bad">🤖 機器聽成了：“' + esc(heard) + '”<br>目標是「' + esc(item.word) + '」。' + esc(item.tip) + '</div>' +
+      (giveUp
+        ? '<div class="explain info">已練 3 次，這個字明天會再出現。先聽一次慢速發音，再進下一題。</div><button class="btn" onclick="next()">下一題 →</button>'
+        : '<div class="explain info">先按上面「聽單字（慢）」再模仿一次。（第 ' + window._proTries + ' / 3 次）</div>');
+  }
+}
+
+/* ---- 結果頁 ---- */
+function renderResult(){
+  let rows = "";
+  let msgs = [];
+  ["summary","grammar","photo","pron"].forEach(m=>{
+    const [c,t] = S.res[m];
+    if(t === 0) return;
+    const pct = Math.round(c/t*100);
+    const color = { summary:"var(--sum)", grammar:"var(--gra)", photo:"var(--pho)", pron:"var(--pro)" }[m];
+    rows += '<div class="statrow"><span class="lbl">' + MODULE_NAME[m] + '</span>' +
+      '<div class="barwrap"><div class="bar" style="width:' + pct + '%;background:' + color + '"></div></div>' +
+      '<span class="pct">' + c + "/" + t + "</span></div>";
+    if(pct < 60) msgs.push(MODULE_NAME[m]);
+  });
+  const tip = msgs.length
+    ? "📌 今天的弱點：<b>" + msgs.join("、") + "</b>。這些題明天會優先出現，也可以現在用自由練習加強。"
+    : "💪 每一關都在水準之上，明天繼續保持！";
+  $("#app").innerHTML =
+    '<h1 class="center">🏁 練習完成！</h1>' +
+    '<div class="streak">' +
+      '<div class="box"><div class="num">' + DB.streak + '</div><div class="cap">連續天數 🔥</div></div>' +
+      '<div class="box green"><div class="num">' + (DB.totalDays||0) + '</div><div class="cap">累積天數</div></div>' +
+    '</div>' +
+    '<div class="card"><h2>本次成績</h2>' + rows + '<div class="explain info" style="margin-top:12px">' + tip + '</div></div>' +
+    '<button class="btn" onclick="renderHome()">回首頁</button>';
+  window.scrollTo(0,0);
+}
+
+renderHome();
+</script>
+</body>
+</html>
